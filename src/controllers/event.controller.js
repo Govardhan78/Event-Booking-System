@@ -65,6 +65,27 @@ exports.getEvents = async (req, res) => {
 };
 
 /**
+ * GET EVENT BY ID (Public)
+ */
+exports.getEventById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const event = await Event.findById(id);
+
+    if (!event) {
+      return res.status(404).json({ message: "Event not found" });
+    }
+
+    return res.status(200).json({
+      event,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
+/**
  * UPDATE EVENT (Admin)
  */
 exports.updateEvent = async (req, res) => {

@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 
 const app = express();
 const authMiddleware = require("./middleware/auth.middleware");
@@ -8,6 +9,14 @@ const swaggerSpec = require("./docs/swagger");
 
 // Middleware
 app.use(express.json());
+
+// CORS Configuration
+app.use(
+  cors({
+    origin: "http://localhost:5173", // your Vite frontend
+    credentials: true, // allow cookies or auth headers if needed
+  })
+);
 
 // Swagger Documentation
 app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerSpec));
